@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharath Reddy — AI / ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808;
+    --surface: #0e0e0e;
+    --card: #131313;
+    --card-hover: #191919;
+    --border: #222222;
+    --accent: #e8a020;
+    --accent-dim: rgba(232,160,32,0.12);
+    --accent-glow: rgba(232,160,32,0.25);
+    --teal: #3dd6c8;
+    --teal-dim: rgba(61,214,200,0.1);
+    --text: #f0ede6;
+    --text-mid: #999;
+    --text-dim: #555;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    padding: 9px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(232,160,32,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,160,32,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-bg-blob {
+    position: absolute;
+    top: -200px;
+    right: -100px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(232,160,32,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    max-width: 460px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero right — stat block */
+  .hero-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    width: 340px;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .availability-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(61,214,200,0.08);
+    border: 1px solid rgba(61,214,200,0.2);
+    padding: 10px 18px;
+    width: fit-content;
+    align-self: flex-end;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .availability-text {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--text-mid);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 580px;
+    margin-bottom: 60px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-block {
+    background: var(--card);
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .skill-block:hover { background: var(--card-hover); }
+
+  .skill-block-icon {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+  }
+
+  .skill-block-title {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    color: var(--text-mid);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tag:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .exp-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--border);
+    margin-left: 16px;
+  }
+
+  .exp-item {
+    position: relative;
+    padding: 0 0 50px 48px;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    top: 3px;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 30px 28px;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover { background: var(--card-hover); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.83rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,160,32,0.2);
+    padding: 3px 8px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-right { padding-top: 16px; }
+
+  .edu-block {
+    border-left: 2px solid var(--border);
+    padding-left: 24px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .edu-block::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+
+  .edu-degree {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .edu-school {
+    font-size: 0.83rem;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+
+  .cert-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .cert-block:hover { border-color: var(--accent); }
+
+  .cert-icon { font-size: 1.1rem; }
+
+  .cert-name {
+    font-size: 0.83rem;
+    color: var(--text);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+
+  #contact h2 {
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+
+  #contact .section-sub {
+    margin: 0 auto 50px;
+    text-align: center;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 28px;
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contact-link-icon { font-size: 1.05rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+  }
+
+  footer p span { color: var(--accent); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; }
+    .hero-right { align-items: flex-start; }
+    .hero-card { width: 100%; }
+    section { padding: 70px 24px; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 10px; padding: 24px; }
+  }
+
+  @media (max-width: 1100px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-layout { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">BR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="/cdn-cgi/l/email-protection#bddfd5dccfdcc9d5cfd8d9d9c493ded2d3d3d8dec9fddad0dcd4d193ded2d0" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-blob"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Open to opportunities — Dallas, TX</div>
+    <h1>
+      Bharath<br>Reddy<br>
+      <em>AI / ML Engineer</em>
+    </h1>
+    <p class="hero-desc">
+      Building production AI systems that actually ship — from RAG pipelines and agentic workflows to full-stack GenAI platforms. 4+ years turning messy real-world problems into working models.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="availability-pill">
+      <div class="pulse-dot"></div>
+      <span class="availability-text">Available for new roles</span>
+    </div>
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">850</div>
+          <div class="stat-label">TB Data Pipelines</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50K</div>
+          <div class="stat-label">Daily AI Requests</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2>Technical Skills</h2>
+  <p class="section-sub">Full stack from model training to production deployment — I cover the whole breadth of the AI/ML engineering lifecycle.</p>
+
+  <div class="skills-layout">
+    <div class="skill-block reveal">
+      <div class="skill-block-icon">🤖</div>
+      <div class="skill-block-title">AI & Agentic Systems</div>
+      <div class="tag-list">
+        <span class="tag">LangChain</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">Azure OpenAI</span>
+        <span class="tag">GPT-4</span>
+        <span class="tag">Claude</span>
+        <span class="tag">Gemini</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">Agentic Workflows</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Azure AI Studio</span>
+        <span class="tag">Azure ML</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-1">
+      <div class="skill-block-icon">🛠</div>
+      <div class="skill-block-title">Dev Tooling & CI/CD</div>
+      <div class="tag-list">
+        <span class="tag">Python</span>
+        <span class="tag">Claude Code</span>
+        <span class="tag">GitHub Copilot</span>
+        <span class="tag">Cursor</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Playwright</span>
+        <span class="tag">LangSmith</span>
+        <span class="tag">Arize</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-2">
+      <div class="skill-block-icon">⚡</div>
+      <div class="skill-block-title">Full-Stack & APIs</div>
+      <div class="tag-list">
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">AWS Lambda</span>
+        <span class="tag">AWS ECS</span>
+        <span class="tag">AWS S3</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Serverless</span>
+      </div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-icon">🗄️</div>
+      <div class="skill-block-title">Data Engineering</div>
+      <div class="tag-list">
+        <span class="tag">SQL (Advanced)</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">Snowflake</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Pinecone</span>
+        <span class="tag">ETL / ELT</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">MLflow</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-1">
+      <div class="skill-block-icon">📊</div>
+      <div class="skill-block-title">LLM Evaluation & Observability</div>
+      <div class="tag-list">
+        <span class="tag">LangSmith</span>
+        <span class="tag">Arize AX</span>
+        <span class="tag">Drift Monitoring</span>
+        <span class="tag">Model Benchmarking</span>
+        <span class="tag">Regression Testing</span>
+        <span class="tag">Responsible AI</span>
+        <span class="tag">PII Compliance</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-2">
+      <div class="skill-block-icon">🧠</div>
+      <div class="skill-block-title">ML & Model Development</div>
+      <div class="tag-list">
+        <span class="tag">MLflow</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Feature Engineering</span>
+        <span class="tag">Model Deployment</span>
+        <span class="tag">A/B Testing</span>
+        <span class="tag">POC-to-Production</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2>Professional Experience</h2>
+  <p class="section-sub">4+ years shipping AI products at scale — across financial services, consulting, and enterprise tech.</p>
+
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-period">March 2023 — Present</div>
+      <div class="exp-role">AI / ML Engineer</div>
+      <div class="exp-company">Vanguard · Malvern, PA</div>
+      <ul class="exp-bullets">
+        <li>Served as an internal AI forward deployed engineer across 3 product teams — worked directly with stakeholders to find high-value use cases, built rapid prototypes using Claude Code and Cursor, and guided 12 POCs from ideation all the way to production on Azure OpenAI.</li>
+        <li>Built agentic workflows with LangChain and LangGraph using versioned tool-use contracts; automated a 3-reviewer manual classification process and cut annotation cost by ~74%. Integrated Playwright-based automated tests into the GitHub Actions CI pipeline to catch bad agentic outputs before staging.</li>
+        <li>Owned the GenAI data infrastructure end-to-end: ETL pipelines over 850TB of financial documents into BigQuery, feature engineering, and a data platform serving 50K+ daily AI requests at ~310ms average latency — with Arize drift monitoring that flagged degradation the same day it happened.</li>
+        <li>Ran workshops and demos for 3 engineering and product teams covering LLM best practices, responsible AI guardrails, and emerging tooling like Claude Code and GitHub Copilot. Drove adoption of shared LangChain orchestration patterns division-wide.</li>
+        <li>Evaluated models from OpenAI, Anthropic, and Azure OpenAI; built structured comparison reports covering latency, cost, accuracy, and compliance — reports that directly shaped the division's GenAI platform decisions.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">October 2019 — July 2021</div>
+      <div class="exp-role">Machine Learning Engineer</div>
+      <div class="exp-company">Infosys · Hyderabad, India</div>
+      <ul class="exp-bullets">
+        <li>Built Python data engineering pipelines and AI-enabled applications on GCP; designed infrastructure processing 10M+ records per batch, integrated ML models via REST APIs, and delivered React dashboards surfacing AI outputs to internal teams.</li>
+        <li>Prototyped 3 workflow automation tools in 2-week sprints, incorporated stakeholder feedback iteratively, and cut per-batch processing time by 38% while keeping ~99.5% uptime across 2M daily requests.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Things I've built</div>
+  <h2>Featured Projects</h2>
+  <p class="section-sub">12 projects covering the most critical AI/ML use cases — from production agentic systems to real-time inference engines.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-title">Insurance Claims Intelligence Platform</div>
+      <div class="project-desc">LangGraph agentic workflows routing claims triage, policy lookup, and fraud signal detection across 3 internal APIs. Built from zero to working POC in 4 days with Claude Code. Shipped to production in 3 weeks with Playwright-gated CI regression tests.</div>
+      <div class="project-tags">
+        <span class="project-tag">LangGraph</span>
+        <span class="project-tag">Azure AI Studio</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">Playwright</span>
+        <span class="project-tag">GitHub Actions</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">02</div>
+      <div class="project-title">AI Data Infrastructure & Evaluation Platform</div>
+      <div class="project-desc">Serverless data pipelines on Azure and AWS Lambda ingesting structured and unstructured financial data into a governed PostgreSQL store. LangSmith regression suites and Arize drift monitoring caught 3 quality regressions before they reached production users.</div>
+      <div class="project-tags">
+        <span class="project-tag">LangSmith</span>
+        <span class="project-tag">Arize</span>
+        <span class="project-tag">AWS Lambda</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">Azure</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">03</div>
+      <div class="project-title">Financial Document RAG Pipeline</div>
+      <div class="project-desc">End-to-end retrieval-augmented generation system over 850TB of financial documents. Custom chunking strategy, hybrid semantic + keyword search via Pinecone, and a FastAPI serving layer with citation-level source attribution to pass compliance audits.</div>
+      <div class="project-tags">
+        <span class="project-tag">RAG</span>
+        <span class="project-tag">Pinecone</span>
+        <span class="project-tag">Azure OpenAI</span>
+        <span class="project-tag">BigQuery</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-title">Real-Time Fraud Signal Detection Engine</div>
+      <div class="project-desc">ML-powered fraud detection system processing transaction events in near real-time. XGBoost ensemble with feature engineering on behavioral patterns, integrated into an existing claims API. False positive rate cut by 31% over rule-based baseline.</div>
+      <div class="project-tags">
+        <span class="project-tag">XGBoost</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">PostgreSQL</span>
+        <span class="project-tag">Feature Engineering</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">05</div>
+      <div class="project-title">Multi-Agent Research & Synthesis Assistant</div>
+      <div class="project-desc">LangGraph multi-agent system where specialized sub-agents handle web search, document retrieval, fact verification, and structured report generation. Designed for internal analyst teams; reduced research cycle time from days to under an hour.</div>
+      <div class="project-tags">
+        <span class="project-tag">LangGraph</span>
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">Claude</span>
+        <span class="project-tag">RAG</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">React</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">06</div>
+      <div class="project-title">LLM Evaluation & Benchmarking Suite</div>
+      <div class="project-desc">Built a structured evaluation framework comparing GPT-4, Claude 3.5, and Gemini Pro across task-specific benchmarks — accuracy, hallucination rate, latency, cost-per-token, and PII-handling compliance. Produced decision-grade recommendation reports used by senior architects.</div>
+      <div class="project-tags">
+        <span class="project-tag">LangSmith</span>
+        <span class="project-tag">Arize</span>
+        <span class="project-tag">GPT-4</span>
+        <span class="project-tag">Claude 3.5</span>
+        <span class="project-tag">Gemini Pro</span>
+        <span class="project-tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">07</div>
+      <div class="project-title">AI-Powered Document Classification System</div>
+      <div class="project-desc">Replaced a 3-reviewer manual classification process for financial documents with an LLM-driven agentic pipeline using versioned tool-use contracts. Classification cost dropped ~74% and throughput scaled to handle peak batch loads without extra headcount.</div>
+      <div class="project-tags">
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">Azure OpenAI</span>
+        <span class="project-tag">LangGraph</span>
+        <span class="project-tag">BigQuery</span>
+        <span class="project-tag">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">08</div>
+      <div class="project-title">Predictive Maintenance ML System</div>
+      <div class="project-desc">Gradient boosting model trained on sensor telemetry data to predict equipment failures 72 hours out. Deployed as a REST API on AWS Lambda with an MLflow registry for versioned model rollback. Cut unplanned downtime by ~40% in the pilot environment.</div>
+      <div class="project-tags">
+        <span class="project-tag">XGBoost</span>
+        <span class="project-tag">MLflow</span>
+        <span class="project-tag">AWS Lambda</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">09</div>
+      <div class="project-title">Customer Churn Prediction Platform</div>
+      <div class="project-desc">End-to-end churn prediction pipeline — feature engineering on behavioral, transactional, and support data, an XGBoost classifier with SHAP-based explainability, and a React dashboard that surfaces high-risk accounts to customer success teams with plain-language risk rationale.</div>
+      <div class="project-tags">
+        <span class="project-tag">XGBoost</span>
+        <span class="project-tag">SHAP</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">BigQuery</span>
+        <span class="project-tag">MLflow</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">10</div>
+      <div class="project-title">Sentiment & Intent Analysis Dashboard</div>
+      <div class="project-desc">Real-time NLP pipeline ingesting customer support tickets, chat logs, and email threads. Fine-tuned transformer for multi-label sentiment and intent classification. React dashboard with trend charts gave product and support managers a daily view of emerging pain points.</div>
+      <div class="project-tags">
+        <span class="project-tag">Transformers</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">TypeScript</span>
+        <span class="project-tag">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">11</div>
+      <div class="project-title">AI Code Review & PR Assistant</div>
+      <div class="project-desc">GitHub Actions bot that runs on every pull request — uses Claude to flag logic errors, security anti-patterns, and test coverage gaps. Built a feedback loop so reviewers could upvote/downvote AI comments, which fed a weekly accuracy report for continuous improvement.</div>
+      <div class="project-tags">
+        <span class="project-tag">Claude</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">LangSmith</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-num">12</div>
+      <div class="project-title">AI Division Onboarding Accelerator</div>
+      <div class="project-desc">Identified reusable patterns across 4 AI projects and packaged them into shared FastAPI components, React UI modules, and LangChain orchestration templates. Cut new AI initiative setup from 2 weeks down to 3 days and became the standard scaffolding for all new GenAI work across the division.</div>
+      <div class="project-tags">
+        <span class="project-tag">FastAPI</span>
+        <span class="project-tag">LangChain</span>
+        <span class="project-tag">React</span>
+        <span class="project-tag">TypeScript</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">Azure</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="section-label">The person behind the work</div>
+    <h2>About Me</h2>
+    <div class="about-text">
+      <p>I'm an <strong>AI/ML Engineer based in Dallas, TX</strong> with 4+ years of professional experience building production AI systems. My work sits at the intersection of machine learning engineering, data infrastructure, and full-stack development — I like owning things end-to-end rather than handing work off at the boundary.</p>
+      <p>At Vanguard I operated as an internal forward-deployed AI engineer, which basically meant being thrown at 3 different product teams simultaneously, figuring out what they needed, and shipping fast. It taught me a lot about <strong>what actually matters when it comes to LLM systems in production</strong> — reliability, latency, cost discipline, and explainability to non-technical stakeholders.</p>
+      <p>I've got a strong preference for tools that give me fast feedback loops — Claude Code, Cursor, LangSmith, Arize — and I'm genuinely interested in the emerging agentic systems space. Most recently I've been exploring multi-agent architectures and building tooling to make LLM evaluation less of an afterthought.</p>
+      <p>Outside of work, I care a lot about the responsible AI side of things. Building systems at the scale of a place like Vanguard makes you think hard about <strong>drift detection, guardrails, and PII handling</strong> in ways that purely research-focused work doesn't force you to.</p>
+    </div>
+  </div>
+
+  <div class="about-right reveal">
+    <div class="section-label" style="margin-bottom: 24px;">Education</div>
+    <div class="edu-block">
+      <div class="edu-degree">M.S. Data Science</div>
+      <div class="edu-school">Missouri State University · Springfield, MO</div>
+      <div class="edu-period">Jan 2022 – Dec 2022</div>
+    </div>
+    <div class="edu-block">
+      <div class="edu-degree">M.S. Computer Science</div>
+      <div class="edu-school">Missouri State University · Springfield, MO</div>
+      <div class="edu-period">Aug 2021 – Dec 2022</div>
+    </div>
+    <div class="edu-block">
+      <div class="edu-degree">B.Tech Computer Science</div>
+      <div class="edu-school">JNTU · Hyderabad, India</div>
+      <div class="edu-period">Jul 2015 – Oct 2019</div>
+    </div>
+
+    <div class="section-label" style="margin: 32px 0 16px;">Certifications</div>
+    <div class="cert-block">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+      </div>
+    </div>
+    <div class="cert-block">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">AWS Certified AI Practitioner</div>
+        <div class="cert-issuer">Amazon Web Services · Valid 2026</div>
+      </div>
+    </div>
+    <div class="cert-block">
+      <div class="cert-icon">✅</div>
+      <div>
+        <div class="cert-name">HackerRank: Problem Solving · Java · SQL Advanced · Software Engineer</div>
+        <div class="cert-issuer">HackerRank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content: center;">Let's connect</div>
+  <h2>Got an interesting<br>problem to solve?</h2>
+  <p class="section-sub">Whether it's a senior AI/ML role, a consulting engagement, or just a conversation about agentic systems — I'm all ears.</p>
+
+  <div class="contact-links">
+    <a href="/cdn-cgi/l/email-protection#6a08020b180b1e02180f0e0e1344090504040f091e2a0d070b030644090507" class="contact-link">
+      <span class="contact-link-icon">✉️</span>
+      <span class="__cf_email__" data-cfemail="305258514251445842555454491e535f5e5e55534470575d51595c1e535f5d">[email&#160;protected]</span>
+    </a>
+    <a href="tel:+14172979079" class="contact-link">
+      <span class="contact-link-icon">📱</span>
+      +1 417 297 9079
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Bharath Reddy</span> · AI / ML Engineer · Dallas, TX</p>
+  <p>Built with intention — <span>no templates used</span></p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('vis
